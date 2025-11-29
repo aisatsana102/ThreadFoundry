@@ -1,0 +1,44 @@
+#ifndef THREADGULAG_SCHEDULER_HPP
+#define THREADGULAG_SCHEDULER_HPP
+
+#include <string>
+#include <memory>
+#include <atomic>
+
+namespace ThreadGulag {
+  class JobQueue;
+  class ThreadPool;
+  class Registry;
+
+  enum class JobType;
+  class JobResult;
+}
+
+namespace ThreadGulag {
+  class Scheduler {
+    public:
+      explicit Scheduler(int workerCount = 0);
+
+      ~Scheduler();
+
+      Schduler(const Scheduler&) = delete;
+      Scheduler& operator=(const Scheduler&) = delete;
+
+      int submitJob(const std::string& payloadJson);
+
+      std::string getJobStatus(int jobId) const;
+
+      
+    private:
+      std::unique_ptr<JobQueue> queue_;
+      std::unique_ptr<ThreadPool> pool_;
+      std::unique_ptr<Registry> registry_;
+
+      std::atomic<int> nextId_{0};
+
+      int generateJobId();
+
+  }
+}
+
+#endif

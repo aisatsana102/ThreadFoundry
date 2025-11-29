@@ -1,0 +1,39 @@
+#ifndef THREADGULAG_THREAD_POOL_HPP
+#define THREADGULAG_THREAD_POOL_HPP
+
+#include <vector>
+#include <thread>
+#include <atomic>
+
+namespace ThreadGulag {
+  class JobQueue;
+  class Registry;
+
+
+  class ThreadPool {
+    public:
+      explicit ThreadPool(size_t workerCount, JobQueue& queue, Registry& registry);
+
+      ~ThreadPool();
+
+      void start();
+
+      void stop();
+
+
+      ThreadPool(const ThreadPool&) = delete;
+      ThreadPool& operator=(const ThreadPool&) = delete;
+    private:
+      void workerLoop();
+
+      std::vector<std::thread> workers_;
+
+      JobQueue& queue_;
+      Registry& registry_;
+
+      std::atomic<bool> running_{false}; 
+  };
+
+}
+
+#endif

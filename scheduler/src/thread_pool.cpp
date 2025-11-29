@@ -1,0 +1,73 @@
+#include "thread_pool.hpp"
+#include "registry.hpp"
+#include "job_queue.hpp"
+#include "job.hpp"
+#include "job_status.hpp"
+#include "job_result.hpp"
+
+#include <iostream>
+
+namespace ThreadGulag {
+  ThreadPool::ThreadPool(size_t workerCount, JobQueue& queue, Registry& registry) 
+            : queue_(queue), reigstry_(registry), running_(false) {
+              workers_.reserve(workerCount);
+  }
+
+  ThreadPool::~ThreadPool() {
+    stop();
+  }
+
+  void ThreadPool::start() {
+    running_ = true;
+
+    for (size_t i = 0; i < workers_.capacity(); ++i) {
+      workers_.emplace_back(&ThreadPool::workerLoop, this);
+    }
+
+    std::cout << "[ThreadPool] Started " << workers_.size() << " workers.\n";
+  }
+
+  void ThreadPool::stop() {
+    if (!running_) { return; }
+
+    running_ = false;
+
+    queue_.notifyAll();
+
+    for (auto& thread : workers) {
+      if (thread.joinable()) { thread.join(); }
+    }
+
+    workers_.clear();
+    std::cout << "[ThreadPool] Stopped all workers.\n";
+  }
+
+
+  void ThreadPool::workerLoop() {
+    while (running_) {
+      Job job = queue_.pop();
+
+      int jobId = job.getId();
+
+      registry_.updateStatus(jobId, JobStatus::RUNNING);
+      
+      JobResult result;
+
+      try {
+        result.success_ = true;
+        result.output_ = std::string("Job success. (PLACEHOLDER)");
+      } catch (const std::exception& e) {
+
+        result.success_ = false;
+        result.output_ = std::string("Job failed.") + e.what();
+
+        registry_.storeResult(jobId, result);
+        registry_.updateStatus(jobId, JobStatus::FAILED);
+        continue;
+      }
+
+      registry_.storeResult(jobId, result);
+      registry_.updateStatus(jobId, JobStatus::COMPLETED);
+    }
+  }
+}
