@@ -2,6 +2,8 @@
 #include "job_queue.hpp"
 #include "thread_pool.hpp"
 #include "registry.hpp"
+#include "job_types.hpp"
+#include "job.hpp"
 
 #include <nlohmann/json.hpp>
 
@@ -27,24 +29,25 @@ namespace ThreadGulag {
   }
 
   int Scheduler::submitJob(const std::string& payloadJson) {
-    json payload = json::parse(payloadJson);
+    nlohmann::json payload = nlohmann::json::parse(payloadJson);
 
     int id = generateJobId();
     
     std::string typeStr = payload["type"];
-    jobType type = jobTypeFromSting(typeStr);
+    JobType type = stringToJobType(typeStr);
+    std::string payloadJson_ = payload.dump();
 
-    Job job(id, type);
+    Job job(id, type, payloadJson_);
 
-    registry_->registerJob(id, JobStatus::(QUEUED));
+    registry_->registerJob(id, JobStatus::QUEUED);
     
     queue_->push(std::move(job));
 
     return id;
   }
 
-  std::string getJobStatus(int jobId) const {
-    JobStatus status = registry_->getJobStatus(jobId);
+  std::string Scheduler::getJobStatus(int jobId) const {
+    JobStatus status = registry_->getStatus(jobId);
     return jobStatusToString(status);
   }
 

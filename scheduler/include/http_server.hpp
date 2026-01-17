@@ -24,10 +24,10 @@ namespace ThreadGulag {
       int port_;
       Scheduler& scheduler_;
 
-      void *serverImpl_ = nullptr;
+      void* serverImpl_ = nullptr;
 
       void setupRoutes();
-  }
+  };
 }
 
 #endif

@@ -36,4 +36,4 @@ namespace ThreadGulag {
 }
 
 
-#ifndef
+#endif

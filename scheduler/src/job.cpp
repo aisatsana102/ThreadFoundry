@@ -1,11 +1,9 @@
 #include "job.hpp"
 #include "job_status.hpp"
-#include "job_type.hpp"
+#include "job_types.hpp"
 
 namespace ThreadGulag {
-  Job::Job(int id, JobType jobType) : jobId_(id), jobType_(jobType) {
-    
-  }
+  Job::Job(int id, JobType jobType, std::string& payloadJson) : jobId_(id), jobType_(jobType), payloadJson_(payloadJson) { }
 
   int Job::getId() const {
     return jobId_;
@@ -15,11 +13,15 @@ namespace ThreadGulag {
     return jobType_;
   }
 
-  JobStatus Job::gebStatus() const {
+  JobStatus Job::getStatus() const {
     return jobStatus_;
   }
 
-  void Job::setStatus(Jobstatus status) {
+  void Job::setStatus(JobStatus status) {
     jobStatus_ = status;
+  }
+  
+  const std::string &Job::getPayloadJson() const {
+    return payloadJson_;
   }
 }

@@ -6,10 +6,11 @@
 #include "job_result.hpp"
 
 #include <iostream>
+#include <stdexcept>
 
 namespace ThreadGulag {
   ThreadPool::ThreadPool(size_t workerCount, JobQueue& queue, Registry& registry) 
-            : queue_(queue), reigstry_(registry), running_(false) {
+            : queue_(queue), registry_(registry), running_(false) {
               workers_.reserve(workerCount);
   }
 
@@ -34,7 +35,7 @@ namespace ThreadGulag {
 
     queue_.notifyAll();
 
-    for (auto& thread : workers) {
+    for (auto& thread : workers_) {
       if (thread.joinable()) { thread.join(); }
     }
 
@@ -54,12 +55,12 @@ namespace ThreadGulag {
       JobResult result;
 
       try {
-        result.success_ = true;
-        result.output_ = std::string("Job success. (PLACEHOLDER)");
+        result = executor_.run(job);
       } catch (const std::exception& e) {
-
-        result.success_ = false;
-        result.output_ = std::string("Job failed.") + e.what();
+        
+        result.setSuccess(false);
+        std::string output = std::string("Job failed.") + e.what();
+        result.setOutput(output);
 
         registry_.storeResult(jobId, result);
         registry_.updateStatus(jobId, JobStatus::FAILED);

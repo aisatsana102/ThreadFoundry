@@ -15,11 +15,11 @@ namespace ThreadGulag {
     success_ = success;
   }
 
-  void JobResult::setOutput(std::string& output) {
+  void JobResult::setOutput(const std::string& output) {
     output_ = output;
   }
   
-  nholmann::json JobResult::toJson() const {
+  nlohmann::json JobResult::toJson() const {
     return {
       {"success", success_},
       {"output", output_}

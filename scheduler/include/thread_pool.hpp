@@ -1,6 +1,8 @@
 #ifndef THREADGULAG_THREAD_POOL_HPP
 #define THREADGULAG_THREAD_POOL_HPP
 
+#include "job_executor.hpp"
+
 #include <vector>
 #include <thread>
 #include <atomic>
@@ -8,7 +10,6 @@
 namespace ThreadGulag {
   class JobQueue;
   class Registry;
-
 
   class ThreadPool {
     public:
@@ -31,6 +32,7 @@ namespace ThreadGulag {
       JobQueue& queue_;
       Registry& registry_;
 
+      JobExecutor executor_;
       std::atomic<bool> running_{false}; 
   };
 

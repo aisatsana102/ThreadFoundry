@@ -1,15 +1,14 @@
 #include "registry.hpp"
+#include <stdexcept>
 
 namespace ThreadGulag {
-  Registry::Registry() { }
-
   void Registry::registerJob(int jobId, JobStatus initialStatus) {
     std::lock_guard<std::mutex> lock(mutex_);
 
     statusMap_.emplace(jobId, initialStatus);
   }
 
-  void Registry::storeResult(int jobId, JobResult& result) {
+  void Registry::storeResult(int jobId, const JobResult& result) {
     std::lock_guard<std::mutex> lock(mutex_);
 
     resultMap_.emplace(jobId, result);
@@ -41,7 +40,7 @@ namespace ThreadGulag {
     throw std::runtime_error("Job Result not found.");
   }
 
-  bool Registry::exists(int jobid) const {
+  bool Registry::exists(int jobId) const {
     std::lock_guard<std::mutex> lock(mutex_);
     return statusMap_.find(jobId) != statusMap_.end();
   }

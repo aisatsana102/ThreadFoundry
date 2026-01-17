@@ -9,7 +9,7 @@ namespace ThreadGulag {
 
   class Job {
     public:
-      Job(int id, JobType jobType);
+      Job(int id, JobType jobType, std::string& payloadJson);
 
       int getId() const;
       JobType getType() const;
@@ -17,10 +17,13 @@ namespace ThreadGulag {
 
       void setStatus(JobStatus status);
 
+      const std::string& getPayloadJson() const;
+
     private:
       int jobId_;
-      JobType jobtype_;
+      JobType jobType_;
       JobStatus jobStatus_;
+      std::string payloadJson_;
   };
 }
 

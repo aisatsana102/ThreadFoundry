@@ -20,6 +20,8 @@ namespace ThreadGulag {
       Job pop();
 
       bool empty() const;
+
+      void notifyAll();
     private:
       std::queue<Job> queue_;
 

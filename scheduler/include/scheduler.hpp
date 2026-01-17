@@ -21,14 +21,15 @@ namespace ThreadGulag {
 
       ~Scheduler();
 
-      Schduler(const Scheduler&) = delete;
+      Scheduler(const Scheduler&) = delete;
       Scheduler& operator=(const Scheduler&) = delete;
 
       int submitJob(const std::string& payloadJson);
 
       std::string getJobStatus(int jobId) const;
 
-      
+      JobResult getJobResult(int jobId) const;
+
     private:
       std::unique_ptr<JobQueue> queue_;
       std::unique_ptr<ThreadPool> pool_;
@@ -38,7 +39,7 @@ namespace ThreadGulag {
 
       int generateJobId();
 
-  }
+  };
 }
 
 #endif
