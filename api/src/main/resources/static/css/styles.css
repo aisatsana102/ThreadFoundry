@@ -26,7 +26,7 @@ button:hover { text-decoration:underline }
 button:disabled { opacity:.55; cursor:default; text-decoration:none }
 :focus-visible { outline:3px solid #ed713e; outline-offset:3px }
 #submit { background:#232821; color:white; padding:11px 18px; font-size:16px; margin-top:auto }
-#submit span { color:#ff9165; font-size:24px }
+#submit span:last-child { color:#ff9165; font-size:24px }
 #submit:hover { background:#373e34; text-decoration:none }
 output { background:#eeefe9; padding:6px 10px; border-radius:20px }
 output[data-state="Completed"] { background:#dcf5dc; color:#22582d }

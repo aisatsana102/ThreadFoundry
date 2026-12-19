@@ -22,12 +22,13 @@
       <select id="operation">
         <option>Reverse String</option><option>Hash</option><option>Compress</option>
         <option>Sort</option><option>Matrix Multiplication</option><option>Simulate Delay</option>
+        <option>Batch</option>
       </select>
       <div class="row"><label for="input">Input</label>
         <button type="button" id="example">Use example</button></div>
       <textarea id="input" required aria-describedby="hint" placeholder="Enter text here…"></textarea>
       <small id="hint"></small>
-      <button id="submit">Submit job <span aria-hidden="true">→</span></button>
+      <button id="submit"><span id="action">Submit job</span> <span aria-hidden="true">→</span></button>
     </form>
     <section aria-labelledby="resultTitle">
       <div class="row"><h2 id="resultTitle"><span>02</span> Result</h2>
