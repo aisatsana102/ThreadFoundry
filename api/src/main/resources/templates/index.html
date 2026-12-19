@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job console · ThreadGulag</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+  <script defer th:src="@{/js/jobs.js}"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <strong><span class="logo" aria-hidden="true"></span>ThreadGulag</strong>
+  <span class="mono">LOCAL WORKSPACE</span>
+</div></header>
+<main class="wrap">
+  <h1>Job console</h1>
+  <p>Choose an operation, submit your input and track the result.</p>
+  <div class="grid">
+    <form id="jobForm" th:data-url="@{/api/jobs}">
+      <h2><span>01</span> New job</h2>
+      <label for="operation">Operation</label>
+      <select id="operation">
+        <option>Reverse String</option><option>Hash</option><option>Compress</option>
+        <option>Sort</option><option>Matrix Multiplication</option><option>Simulate Delay</option>
+      </select>
+      <div class="row"><label for="input">Input</label>
+        <button type="button" id="example">Use example</button></div>
+      <textarea id="input" required aria-describedby="hint" placeholder="Enter text here…"></textarea>
+      <small id="hint"></small>
+      <button id="submit">Submit job <span aria-hidden="true">→</span></button>
+    </form>
+    <section aria-labelledby="resultTitle">
+      <div class="row"><h2 id="resultTitle"><span>02</span> Result</h2>
+        <output id="status">Idle</output></div>
+      <div id="display" aria-live="polite">
+        <div id="empty">
+          <svg width="100" height="54" viewBox="0 0 100 54" aria-hidden="true" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+            <path d="M5 25v4m10-11v18m10-24v30m10-22v14m10-30v46m10-34v22m10-29v36m10-28v20m10-15v10m10-7v4"/>
+          </svg>
+          <b>Waiting for a job</b>
+          <small>Your output will appear here.</small>
+        </div>
+        <pre id="result" hidden></pre>
+      </div>
+      <div class="row"><small id="jobId">Job ID —</small>
+        <button id="copy" disabled>Copy result</button></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
