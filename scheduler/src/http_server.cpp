@@ -6,6 +6,7 @@
 #include <nlohmann/json.hpp>
 
 #include <stdexcept>
+#include <iostream>
 
 namespace ThreadGulag {
   

@@ -33,7 +33,7 @@ namespace ThreadGulag {
 
     running_ = false;
 
-    queue_.notifyAll();
+    queue_.close();
 
     for (auto& thread : workers_) {
       if (thread.joinable()) { thread.join(); }
@@ -46,20 +46,21 @@ namespace ThreadGulag {
 
   void ThreadPool::workerLoop() {
     while (running_) {
-      Job job = queue_.pop();
+      auto job = queue_.pop();
+      if (!job) return;
 
-      int jobId = job.getId();
+      int jobId = job->getId();
 
       registry_.updateStatus(jobId, JobStatus::RUNNING);
       
       JobResult result;
 
       try {
-        result = executor_.run(job);
+        result = executor_.run(*job);
       } catch (const std::exception& e) {
         
         result.setSuccess(false);
-        std::string output = std::string("Job failed.") + e.what();
+        std::string output = std::string("Job failed. ") + e.what();
         result.setOutput(output);
 
         registry_.storeResult(jobId, result);

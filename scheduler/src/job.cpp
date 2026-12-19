@@ -3,7 +3,7 @@
 #include "job_types.hpp"
 
 namespace ThreadGulag {
-  Job::Job(int id, JobType jobType, std::string& payloadJson) : jobId_(id), jobType_(jobType), payloadJson_(payloadJson) { }
+  Job::Job(int id, JobType jobType, std::string& payloadJson) : jobId_(id), jobType_(jobType), jobStatus_(JobStatus::QUEUED), payloadJson_(payloadJson) { }
 
   int Job::getId() const {
     return jobId_;

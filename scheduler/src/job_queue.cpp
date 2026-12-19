@@ -9,21 +9,22 @@ namespace ThreadGulag {
   void JobQueue::push(Job&& job) {
     { 
       std::lock_guard<std::mutex> lock(mutex_);
-      queue_.push(job); 
+      queue_.push(std::move(job));
     }
     condVar_.notify_one();
   }
 
-  Job JobQueue::pop() {
+  std::optional<Job> JobQueue::pop() {
     std::unique_lock<std::mutex> lock(mutex_);
 
 
     condVar_.wait(lock, [&] {
-      return !queue_.empty();
+      return closed_ || !queue_.empty();
     });
 
 
-    Job job = queue_.front();
+    if (closed_) return std::nullopt;
+    Job job = std::move(queue_.front());
     queue_.pop();
     return job;
   }
@@ -33,7 +34,11 @@ namespace ThreadGulag {
     return queue_.empty();
   }
   
-  void JobQueue::notifyAll() {
+  void JobQueue::close() {
+    {
+      std::lock_guard<std::mutex> lock(mutex_);
+      closed_ = true;
+    }
     condVar_.notify_all();
   }
 }

@@ -1,7 +1,7 @@
 #include "job_result.hpp"
 
 namespace ThreadGulag {
-  JobResult::JobResult(bool success, std::string& output) : success_(success), output_(output) { }
+  JobResult::JobResult(bool success, const std::string& output) : success_(success), output_(output) { }
 
   bool JobResult::isSuccess() const {
     return success_;
