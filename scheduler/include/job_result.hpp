@@ -1,10 +1,10 @@
-#ifndef THREADGULAG_JOB_RESULT_HPP
-#define THREADGULAG_JOB_RESULT_HPP
+#ifndef THREADFOUNDRY_JOB_RESULT_HPP
+#define THREADFOUNDRY_JOB_RESULT_HPP
 
 #include <nlohmann/json.hpp>
 #include <string>
 
-namespace ThreadGulag {
+namespace ThreadFoundry {
   class JobResult {
     public:
       JobResult() = default;

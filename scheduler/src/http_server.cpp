@@ -8,7 +8,7 @@
 #include <stdexcept>
 #include <iostream>
 
-namespace ThreadGulag {
+namespace ThreadFoundry {
   
     HttpServer::HttpServer(int port, Scheduler& scheduler) 
                 : port_(port), scheduler_(scheduler) {

@@ -1,6 +1,6 @@
 #include "job_result.hpp"
 
-namespace ThreadGulag {
+namespace ThreadFoundry {
   JobResult::JobResult(bool success, const std::string& output) : success_(success), output_(output) { }
 
   bool JobResult::isSuccess() const {

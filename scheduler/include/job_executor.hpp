@@ -1,9 +1,9 @@
-#ifndef THREADGULAG_JOB_EXECUTOR_HPP
-#define THREADGULAG_JOB_EXECUTOR_HPP
+#ifndef THREADFOUNDRY_JOB_EXECUTOR_HPP
+#define THREADFOUNDRY_JOB_EXECUTOR_HPP
 
 #include "job_result.hpp"
 
-namespace ThreadGulag {
+namespace ThreadFoundry {
   class Job;
 
   class JobExecutor {

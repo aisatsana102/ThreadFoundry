@@ -8,7 +8,7 @@
 #include <iostream>
 #include <stdexcept>
 
-namespace ThreadGulag {
+namespace ThreadFoundry {
   ThreadPool::ThreadPool(size_t workerCount, JobQueue& queue, Registry& registry) 
             : queue_(queue), registry_(registry), running_(false) {
               workers_.reserve(workerCount);

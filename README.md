@@ -1,6 +1,6 @@
-# ThreadGulag
+# ThreadFoundry
 
-ThreadGulag runs jobs on a local C++ thread pool. Submit a single job or a batch
+ThreadFoundry runs jobs on a local C++ thread pool. Submit a single job or a batch
 from the browser or over HTTP, then use each job ID to check progress and read
 the result.
 

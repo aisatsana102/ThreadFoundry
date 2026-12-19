@@ -1,9 +1,9 @@
-#ifndef THREADGULAG_JOB_HPP
-#define THREADGULAG_JOB_HPP
+#ifndef THREADFOUNDRY_JOB_HPP
+#define THREADFOUNDRY_JOB_HPP
 
 #include <string>
 
-namespace ThreadGulag {
+namespace ThreadFoundry {
   enum class JobType;
   enum class JobStatus;
 

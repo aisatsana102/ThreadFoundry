@@ -1,5 +1,5 @@
-#ifndef THREADGULAG_REGISTRY_HPP
-#define THREADGULAG_REGISTRY_HPP
+#ifndef THREADFOUNDRY_REGISTRY_HPP
+#define THREADFOUNDRY_REGISTRY_HPP
 
 #include <unordered_map>
 #include <mutex>
@@ -7,7 +7,7 @@
 #include "job_status.hpp"
 #include "job_result.hpp"
 
-namespace ThreadGulag {
+namespace ThreadFoundry {
   class Job;
 
   class Registry {

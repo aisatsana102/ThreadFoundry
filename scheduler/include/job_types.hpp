@@ -1,5 +1,5 @@
-#ifndef THREADGULAG_JOB_TYPES_HPP
-#define THREADGULAG_JOB_TYPES_HPP
+#ifndef THREADFOUNDRY_JOB_TYPES_HPP
+#define THREADFOUNDRY_JOB_TYPES_HPP
 
 #include <string>
 #include <map>
@@ -8,7 +8,7 @@
 /*
  * Header that defines the type of jobs the threads workers will do.
 */
-namespace ThreadGulag {
+namespace ThreadFoundry {
   enum class JobType {
     HASH,
     SORT,

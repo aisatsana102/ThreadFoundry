@@ -1,7 +1,7 @@
 #include "registry.hpp"
 #include <stdexcept>
 
-namespace ThreadGulag {
+namespace ThreadFoundry {
   void Registry::registerJob(int jobId, JobStatus initialStatus) {
     std::lock_guard<std::mutex> lock(mutex_);
 

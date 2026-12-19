@@ -10,7 +10,7 @@
 #include <vector>
 #include <zlib.h>
 
-namespace ThreadGulag {
+namespace ThreadFoundry {
   namespace {
     using Json = nlohmann::json;
     using Matrix = std::vector<std::vector<double>>;

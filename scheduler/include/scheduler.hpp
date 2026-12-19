@@ -1,11 +1,11 @@
-#ifndef THREADGULAG_SCHEDULER_HPP
-#define THREADGULAG_SCHEDULER_HPP
+#ifndef THREADFOUNDRY_SCHEDULER_HPP
+#define THREADFOUNDRY_SCHEDULER_HPP
 
 #include <string>
 #include <memory>
 #include <atomic>
 
-namespace ThreadGulag {
+namespace ThreadFoundry {
   class JobQueue;
   class ThreadPool;
   class Registry;
@@ -14,7 +14,7 @@ namespace ThreadGulag {
   class JobResult;
 }
 
-namespace ThreadGulag {
+namespace ThreadFoundry {
   class Scheduler {
     public:
       explicit Scheduler(int workerCount = 0);

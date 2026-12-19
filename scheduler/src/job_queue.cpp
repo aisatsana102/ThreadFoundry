@@ -5,7 +5,7 @@
 
 #include <stdexcept>
 
-namespace ThreadGulag {
+namespace ThreadFoundry {
   void JobQueue::push(Job&& job) {
     { 
       std::lock_guard<std::mutex> lock(mutex_);

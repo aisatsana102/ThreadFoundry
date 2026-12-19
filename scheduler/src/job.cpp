@@ -2,7 +2,7 @@
 #include "job_status.hpp"
 #include "job_types.hpp"
 
-namespace ThreadGulag {
+namespace ThreadFoundry {
   Job::Job(int id, JobType jobType, std::string& payloadJson) : jobId_(id), jobType_(jobType), jobStatus_(JobStatus::QUEUED), payloadJson_(payloadJson) { }
 
   int Job::getId() const {

@@ -5,7 +5,7 @@
 #include "registry.hpp"
 #include "scheduler.hpp"
 
-using namespace ThreadGulag;
+using namespace ThreadFoundry;
 
 int main() {
   const int c_port = 8080;

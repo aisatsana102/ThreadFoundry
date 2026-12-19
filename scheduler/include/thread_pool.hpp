@@ -1,5 +1,5 @@
-#ifndef THREADGULAG_THREAD_POOL_HPP
-#define THREADGULAG_THREAD_POOL_HPP
+#ifndef THREADFOUNDRY_THREAD_POOL_HPP
+#define THREADFOUNDRY_THREAD_POOL_HPP
 
 #include "job_executor.hpp"
 
@@ -7,7 +7,7 @@
 #include <thread>
 #include <atomic>
 
-namespace ThreadGulag {
+namespace ThreadFoundry {
   class JobQueue;
   class Registry;
 

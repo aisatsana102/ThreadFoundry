@@ -1,10 +1,10 @@
-#ifndef THREADGULAG_JOB_STATUS_HPP
-#define THREADGULAG_JOB_STATUS_HPP
+#ifndef THREADFOUNDRY_JOB_STATUS_HPP
+#define THREADFOUNDRY_JOB_STATUS_HPP
 
 #include <string>
 #include <map>
 #include <stdexcept>
-namespace ThreadGulag {
+namespace ThreadFoundry {
   enum class JobStatus {
     QUEUED,
     RUNNING,

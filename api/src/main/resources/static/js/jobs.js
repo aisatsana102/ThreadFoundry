@@ -12,7 +12,7 @@ const formats = {
   {"type":"Simulate Delay","data":2000}
 ]`],
   'Reverse String': ['Text to reverse', 'Hello, world!'],
-  Hash: ['Text for a noncryptographic hash', 'ThreadGulag'],
+  Hash: ['Text for a noncryptographic hash', 'ThreadFoundry'],
   Compress: ['Text to compress into hexadecimal zlib data', 'Hello hello hello'],
   Sort: ['JSON array of numbers', '[8, 3, 1, 5]'],
   'Matrix Multiplication': ['JSON object with two matrices named a and b', '{"a":[[1,2],[3,4]],"b":[[5],[6]]}'],

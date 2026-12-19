@@ -1,5 +1,5 @@
-#ifndef THREADGULAG_JOB_QUEUE_HPP
-#define THREADGULAG_JOB_QUEUE_HPP
+#ifndef THREADFOUNDRY_JOB_QUEUE_HPP
+#define THREADFOUNDRY_JOB_QUEUE_HPP
 
 #include "job.hpp"
 #include <optional>
@@ -7,7 +7,7 @@
 #include <mutex>
 #include <condition_variable>
 
-namespace ThreadGulag {
+namespace ThreadFoundry {
 
   class JobQueue {
     public:

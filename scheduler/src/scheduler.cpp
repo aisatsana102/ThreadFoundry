@@ -7,7 +7,7 @@
 
 #include <nlohmann/json.hpp>
 
-namespace ThreadGulag {
+namespace ThreadFoundry {
 
   Scheduler::Scheduler(int workerCount) {
     if (workerCount <= 0) {

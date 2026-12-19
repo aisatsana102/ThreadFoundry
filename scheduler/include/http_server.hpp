@@ -1,10 +1,10 @@
-#ifndef THREADGULAG_HTTP_SERVER_HPP
-#define THREADGULAG_HTTP_SERVER_HPP
+#ifndef THREADFOUNDRY_HTTP_SERVER_HPP
+#define THREADFOUNDRY_HTTP_SERVER_HPP
 
 #include <string>
 
 
-namespace ThreadGulag {
+namespace ThreadFoundry {
   class Scheduler;
 
   class HttpServer {
